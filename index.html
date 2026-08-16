@@ -5,234 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BSES - Intelligent Outage Management System</title>
 <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: Arial, Helvetica, sans-serif;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background-color: #ffffff; min-height: 100vh; display: flex; flex-direction: column; font-size: 11px; }
 
-    body {
-        background-color: #ffffff;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-    }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 6px 15px; background-color: #ffffff; border-bottom: 2px solid #000; }
+    .logo-main { color: #d11212; font-size: 24px; font-weight: 900; line-height: 1; }
+    .logo-sub { color: #333; font-size: 8px; font-weight: bold; }
+    .header-center { font-size: 11px; color: #555; }
+    .ioms-tag { color: #d11212; font-size: 12px; font-weight: bold; text-align: right; }
 
-    /* Shared Header */
-    header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 6px 15px;
-        background-color: #ffffff;
-        border-bottom: 2px solid #000;
-    }
-
-    .logo-container {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .logo-main {
-        color: #d11212;
-        font-size: 26px;
-        font-weight: 900;
-        line-height: 1;
-    }
-
-    .logo-sub {
-        color: #333;
-        font-size: 8px;
-        font-weight: bold;
-    }
-
-    .header-center {
-        font-size: 11px;
-        color: #555;
-    }
-
-    .header-right {
-        text-align: right;
-        font-size: 10px;
-        font-weight: bold;
-    }
-
-    .ioms-tag {
-        color: #d11212;
-        font-size: 12px;
-    }
-
-    /* Display Control */
     #dashboard-section { display: none; }
 
-    /* LOGIN PAGE STYLES */
-    #login-section {
-        flex: 1;
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
-        padding-top: 40px;
-    }
-
-    .login-card {
-        background: linear-gradient(180deg, #ff7b7b 0%, #ff4d4d 50%, #d11212 100%);
-        width: 380px;
-        padding: 20px 30px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        text-align: center;
-    }
-
-    .login-title {
-        color: white;
-        font-size: 20px;
-        font-weight: bold;
-        margin-bottom: 15px;
-    }
-
-    .form-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 10px;
-    }
-
-    .form-row label {
-        color: white;
-        font-size: 11px;
-        width: 30%;
-        text-align: right;
-        padding-right: 10px;
-    }
-
-    .form-row input[type="text"],
-    .form-row input[type="password"] {
-        width: 65%;
-        padding: 4px 6px;
-        border: 1px solid #999;
-        font-size: 12px;
-        outline: none;
-    }
-
-    .captcha-container {
-        width: 65%;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .captcha-img {
-        background-color: #fff;
-        background-image: radial-gradient(#aaa 1px, transparent 0);
-        background-size: 5px 5px;
-        color: #0000cc;
-        font-size: 22px;
-        font-weight: bold;
-        font-family: 'Courier New', Courier, monospace;
-        letter-spacing: 4px;
-        padding: 6px;
-        width: 100%;
-        text-align: center;
-        border: 1px solid #ccc;
-        margin-bottom: 3px;
-        transform: skewX(-5deg);
-    }
-
-    .btn-refresh {
-        background-color: #d11212;
-        color: white;
-        font-size: 9px;
-        border: none;
-        padding: 1px 4px;
-        cursor: pointer;
-        margin-bottom: 4px;
-    }
-
-    .captcha-label-text {
-        font-size: 9px;
-        color: white;
-        margin-bottom: 2px;
-    }
-
-    .btn-login {
-        background-color: #cc0000;
-        color: white;
-        border: 1px solid #fff;
-        padding: 5px 25px;
-        font-size: 12px;
-        font-weight: bold;
-        cursor: pointer;
-        margin-top: 10px;
-        border-radius: 2px;
-    }
-
-    .btn-login:hover {
-        background-color: #a00000;
-    }
-
-    .btn-new-reg {
-        background-color: #cc0000;
-        color: white;
-        border: 1px solid #fff;
-        padding: 3px 8px;
-        font-size: 10px;
-        cursor: pointer;
-        float: left;
-        margin-top: 15px;
-    }
+    /* LOGIN STYLES */
+    #login-section { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding-top: 40px; }
+    .login-card { background: linear-gradient(180deg, #ff7b7b 0%, #ff4d4d 50%, #d11212 100%); width: 360px; padding: 20px 25px; text-align: center; }
+    .login-title { color: white; font-size: 18px; font-weight: bold; margin-bottom: 15px; }
+    .form-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .form-row label { color: white; font-size: 11px; width: 30%; text-align: right; padding-right: 10px; }
+    .form-row input { width: 65%; padding: 4px; font-size: 11px; border: 1px solid #999; }
+    .captcha-container { width: 65%; display: flex; flex-direction: column; align-items: flex-start; }
+    .captcha-img { background-color: #fff; color: #0000cc; font-size: 20px; font-weight: bold; font-family: monospace; letter-spacing: 4px; padding: 4px; width: 100%; text-align: center; border: 1px solid #ccc; margin-bottom: 3px; transform: skewX(-5deg); }
+    .btn-login { background-color: #cc0000; color: white; border: 1px solid #fff; padding: 5px 20px; font-size: 12px; font-weight: bold; cursor: pointer; margin-top: 10px; }
 
     /* DASHBOARD STYLES */
-    .user-info {
-        background-color: #333;
-        color: white;
-        padding: 3px 15px;
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        gap: 15px;
-        font-size: 11px;
-    }
-
-    .logout-btn {
-        background-color: #d11212;
-        color: white;
-        padding: 2px 8px;
-        text-decoration: none;
-        border-radius: 2px;
-        font-size: 10px;
-    }
-
-    .nav-bar {
-        background-color: #3e484c;
-        display: flex;
-        padding: 2px 5px;
-    }
-
-    .nav-bar a {
-        color: white;
-        text-decoration: none;
-        font-size: 9px;
-        padding: 4px 8px;
-        border-right: 1px solid #555;
-    }
-
-    .sub-tabs {
-        display: flex;
-        background-color: #eaeaea;
-        overflow-x: auto;
-    }
-
-    .tab {
-        flex: 1;
-        text-align: center;
-        padding: 6px 4px;
-        font-size: 10px;
-        font-weight: bold;
-        color: white;
-        text-decoration: none;
-        min-width: 75px;
-    }
-
+    .user-info { background-color: #333; color: white; padding: 3px 15px; display: flex; justify-content: flex-end; align-items: center; gap: 15px; }
+    .logout-btn { background-color: #d11212; color: white; padding: 2px 8px; text-decoration: none; border-radius: 2px; }
+    .nav-bar { background-color: #3e484c; display: flex; padding: 2px 5px; }
+    .nav-bar a { color: white; text-decoration: none; font-size: 9px; padding: 4px 8px; border-right: 1px solid #555; }
+    
+    .sub-tabs { display: flex; background-color: #eaeaea; }
+    .tab { flex: 1; text-align: center; padding: 6px 4px; font-size: 10px; font-weight: bold; color: white; text-decoration: none; }
     .tab-cmhouse { background-color: #83522f; }
     .tab-stlight { background-color: #8c8c8c; }
     .tab-emergency { background-color: #d11212; }
@@ -244,84 +46,72 @@
     .tab-all { background-color: #d11212; }
 
     .content-area { padding: 10px; flex: 1; }
-    .page-title { color: #d11212; font-size: 14px; font-weight: bold; margin-bottom: 8px; }
-
-    .search-row { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 10px; }
-    .search-row input { padding: 3px; font-size: 11px; border: 1px solid #777; }
+    .page-title { color: #d11212; font-size: 13px; font-weight: bold; margin-bottom: 8px; }
+    .search-row { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+    .search-row input { padding: 2px 5px; border: 1px solid #777; }
     .btn-red { background-color: #d11212; color: white; border: none; padding: 3px 8px; font-size: 10px; cursor: pointer; }
 
-    .table-container { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 10px; }
-    th { background-color: #3e484c; color: white; padding: 5px; border: 1px solid #2b3235; font-weight: normal; }
-    td { border: 1px solid #ccc; padding: 5px; text-align: center; }
-
-    .complaint-red { background-color: #a60000; color: white; font-weight: bold; }
+    th { background-color: #3e484c; color: white; padding: 4px; border: 1px solid #2b3235; font-weight: normal; }
+    td { border: 1px solid #ccc; padding: 4px; text-align: center; cursor: pointer; }
     .complaint-yellow { background-color: #c9a800; color: white; font-weight: bold; }
-    .bg-cyan { background-color: #e0f7fa; }
 
-    /* Footer */
-    footer {
-        background-color: #63c5f1;
-        text-align: center;
-        padding: 8px 5px;
-        font-size: 10px;
-        color: #222;
-        margin-top: auto;
-    }
+    /* MODAL POPUPS */
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 100; }
+    .modal-content { background: white; width: 95%; max-width: 700px; padding: 15px; border-radius: 4px; max-height: 90vh; overflow-y: auto; }
+    .modal-header { background: #d11212; color: white; padding: 5px 10px; font-weight: bold; display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; background: #f9f9f9; padding: 10px; border: 1px solid #ddd; }
+    .detail-item { font-size: 10px; }
+    .detail-item strong { display: inline-block; width: 120px; color: #333; }
+    .modal-actions { display: flex; justify-content: center; gap: 10px; margin-top: 15px; }
 
-    footer a { color: #0000ee; text-decoration: underline; margin: 0 5px; }
+    /* TEAM SELECTION POPUP */
+    .team-list { max-height: 200px; overflow-y: auto; border: 1px solid #ccc; margin-top: 10px; }
+    .team-item { padding: 6px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+
+    footer { background-color: #63c5f1; text-align: center; padding: 6px; font-size: 10px; margin-top: auto; }
 </style>
 </head>
 <body>
 
     <header>
-        <div class="logo-container">
+        <div>
             <div class="logo-main">BSES</div>
             <div class="logo-sub">BSES Rajdhani Power Limited</div>
         </div>
-        <div class="header-center">
-            Loading Weather Information, Please Wait...
-        </div>
-        <div class="header-right">
+        <div class="header-center">Loading Weather Information...</div>
+        <div>
             <div class="ioms-tag">IOMS</div>
-            <div>21 : 38 : 12 [ 16-Aug. 2026 ]</div>
+            <div style="font-size:10px; font-weight:bold;">22 : 07 : 32 [ 16-Aug. 2026 ]</div>
         </div>
     </header>
 
-    <!-- 1. LOGIN SECTION -->
+    <!-- LOGIN SECTION -->
     <main id="login-section">
         <div class="login-card">
             <div class="login-title">Login</div>
-            <form id="loginForm" onsubmit="handleLogin(event)">
+            <form onsubmit="handleLogin(event)">
                 <div class="form-row">
-                    <label for="userid">UserID</label>
+                    <label>UserID</label>
                     <input type="text" id="userid" value="140319566">
                 </div>
-                
                 <div class="form-row">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" value="12345">
+                    <label>Password</label>
+                    <input type="password" value="12345">
                 </div>
-                
                 <div class="form-row">
-                    <label for="captchaInput">captcha</label>
+                    <label>captcha</label>
                     <div class="captcha-container">
-                        <div class="captcha-img">USPRH</div>
-                        <button type="button" class="btn-refresh">Refresh</button>
-                        <span class="captcha-label-text">Input symbols</span>
-                        <input type="text" id="captchaInput" value="USPRH">
+                        <div class="captcha-img">YNNRF</div>
+                        <input type="text" value="YNNRF">
                     </div>
                 </div>
-
                 <button type="submit" class="btn-login">Log in</button>
-                <div style="clear: both;">
-                    <button type="button" class="btn-new-reg">New Registration</button>
-                </div>
             </form>
         </div>
     </main>
 
-    <!-- 2. DASHBOARD SECTION -->
+    <!-- DASHBOARD SECTION -->
     <main id="dashboard-section">
         <div class="user-info">
             <span id="display-userid">140319566</span>
@@ -336,7 +126,6 @@
             <a href="#">TEAM</a>
             <a href="#">REPORTS</a>
             <a href="#">SAFETY NOTICE</a>
-            <a href="#">CONNECTION WITHOUT METER FORM</a>
         </nav>
 
         <div class="sub-tabs">
@@ -346,98 +135,100 @@
             <a href="#" class="tab tab-meter">METER</a>
             <a href="#" class="tab tab-individual">INDIVIDUAL</a>
             <a href="#" class="tab tab-area">AREA</a>
-            <a href="#" class="tab tab-amr">AMR</a>
-            <a href="#" class="tab tab-vip">VIP</a>
             <a href="#" class="tab tab-all">ALL</a>
         </div>
 
         <div class="content-area">
             <div class="page-title">Complaint Status</div>
-
             <div class="search-row">
-                <input type="text">
+                <input type="text" placeholder="Search...">
                 <button class="btn-red">Search by Comp./Mobile No</button>
-                <button class="btn-red">Register new com...</button>
             </div>
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Complaint No</th>
-                            <th>Line Man Status</th>
-                            <th>Registration Time</th>
-                            <th>HH:MM</th>
-                            <th>Complaint Type</th>
-                            <th>Area</th>
-                            <th>Complaint Centre</th>
-                            <th>Special Customer</th>
-                            <th>Caller Name</th>
-                            <th>Caller Phone</th>
-                            <th>Address</th>
-                            <th>Repeated Calls</th>
-                            <th>Registered</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><input type="checkbox"></td>
-                            <td class="complaint-red">26081604586</td>
-                            <td>OPEN</td>
-                            <td>16/08/2026 20:15:52</td>
-                            <td>000 : 11</td>
-                            <td>FIRE ON POLE</td>
-                            <td>KHANPUR</td>
-                            <td class="bg-cyan">BLOCK H SECTOR 5 DAKSHINPURI</td>
-                            <td>N</td>
-                            <td>SURESH</td>
-                            <td>9911799491</td>
-                            <td>NA, STALL NO-14 E/F, TEH BAZAR GURUDWARA ROAD, MADANGIR</td>
-                            <td>0</td>
-                            <td>CRM_JD080</td>
-                        </tr>
-                        <tr>
-                            <td><input type="checkbox"></td>
-                            <td class="complaint-yellow">26081604535</td>
-                            <td>OPEN</td>
-                            <td>16/08/2026 20:08:23</td>
-                            <td>000 : 19</td>
-                            <td>NO CURRENT/POWER</td>
-                            <td>D-BLOCK SANGAM VIHAR</td>
-                            <td class="bg-cyan">TAJMABAD SANGAM VIHAR</td>
-                            <td>N</td>
-                            <td>ZAHID ANWER</td>
-                            <td>8015312982</td>
-                            <td>H-16/13 GF-13 SANGAM VIHAR POLE NO 9837 NEW DELHI</td>
-                            <td>0</td>
-                            <td>Voicebot_UB</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Complaint No</th>
+                        <th>Line Man Status</th>
+                        <th>Registration Time</th>
+                        <th>HH:MM</th>
+                        <th>Complaint Type</th>
+                        <th>Area</th>
+                        <th>Caller Name</th>
+                        <th>Caller Phone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr onclick="openDetails('26081605065', 'KHANPUR VILLAGE KHANPUR', 'MS. KUSUM LATA', '9891904123', 'LINEMAN-NISAR LM')">
+                        <td><input type="checkbox"></td>
+                        <td class="complaint-yellow">26081605065</td>
+                        <td>OPEN</td>
+                        <td>16/08/2026 21:50:06</td>
+                        <td>000 : 16</td>
+                        <td>NO CURRENT/POWER</td>
+                        <td>KHANPUR</td>
+                        <td>MS. KUSUM LATA</td>
+                        <td>9891904123</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </main>
 
+    <!-- COMPLAINT DETAIL MODAL -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>View Complaint Details</span>
+                <span style="cursor:pointer;" onclick="closeModal('detailModal')">X</span>
+            </div>
+            <div class="detail-grid">
+                <div class="detail-item"><strong>Complaint No:</strong> <span id="m-compno"></span></div>
+                <div class="detail-item"><strong>Area:</strong> <span id="m-area"></span></div>
+                <div class="detail-item"><strong>Caller Name:</strong> <span id="m-caller"></span></div>
+                <div class="detail-item"><strong>Caller Phone:</strong> <span id="m-phone"></span></div>
+                <div class="detail-item"><strong>Type of Fault:</strong> NO CURRENT/POWER</div>
+                <div class="detail-item"><strong>Assigned Team:</strong> <span id="m-team"></span></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-red" onclick="openReassign()">Re-Assign</button>
+                <button class="btn-red" onclick="closeModal('detailModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASSIGN TEAM MODAL -->
+    <div id="assignModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <span>Assign / Re-Assign Team</span>
+                <span style="cursor:pointer;" onclick="closeModal('assignModal')">X</span>
+            </div>
+            <div>Select Team for this complaint:</div>
+            <div class="team-list">
+                <div class="team-item"><label><input type="radio" name="team" value="LINEMAN-NISAR LM" checked> NISAR LM KPR</label></div>
+                <div class="team-item"><label><input type="radio" name="team" value="AMER SINGH KHANPUR"> AMER SINGH KHANPUR</label></div>
+                <div class="team-item"><label><input type="radio" name="team" value="RANJEET JHA"> RANJEET JHA</label></div>
+                <div class="team-item"><label><input type="radio" name="team" value="STREET LIGHT KPR"> STREET LIGHT KPR</label></div>
+                <div class="team-item"><label><input type="radio" name="team" value="RAMU"> RAMU</label></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-red" onclick="saveAssignment()">Save Assignment</button>
+                <button class="btn-red" onclick="closeModal('assignModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
     <footer>
-        <div>
-            Email : oms.helpdesk@relianceada.com &nbsp; Phone : 011 4920-9455, 9694,9695 
-            <a href="#">User Manual</a> <a href="#">Safety Notice</a>
-        </div>
-        <div style="margin-top: 3px; color: #444;">
-            © All Rights reserved. BRPL IT Team
-        </div>
+        © All Rights reserved. BRPL IT Team
     </footer>
 
     <script>
-        function handleLogin(event) {
-            event.preventDefault();
-            var uid = document.getElementById('userid').value;
-            
-            if(uid.trim() !== "") {
-                document.getElementById('display-userid').innerText = uid;
-            }
-            
+        let currentComp = '';
+
+        function handleLogin(e) {
+            e.preventDefault();
             document.getElementById('login-section').style.display = 'none';
             document.getElementById('dashboard-section').style.display = 'block';
         }
@@ -446,7 +237,34 @@
             document.getElementById('dashboard-section').style.display = 'none';
             document.getElementById('login-section').style.display = 'flex';
         }
+
+        function openDetails(compNo, area, caller, phone, team) {
+            currentComp = compNo;
+            document.getElementById('m-compno').innerText = compNo;
+            document.getElementById('m-area').innerText = area;
+            document.getElementById('m-caller').innerText = caller;
+            document.getElementById('m-phone').innerText = phone;
+            document.getElementById('m-team').innerText = team;
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        function openReassign() {
+            if (confirm("Are you sure you want to Re-Assign the complaint " + currentComp + "?")) {
+                closeModal('detailModal');
+                document.getElementById('assignModal').style.display = 'flex';
+            }
+        }
+
+        function saveAssignment() {
+            const selectedTeam = document.querySelector('input[name="team"]:checked').value;
+            alert("Complaint No: " + currentComp + " assigned to " + selectedTeam + " successfully!");
+            document.getElementById('m-team').innerText = selectedTeam;
+            closeModal('assignModal');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
     </script>
 </body>
 </html>
-
